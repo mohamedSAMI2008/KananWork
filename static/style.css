@@ -1,0 +1,3934 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2386bd;
+    --primary-dark: #176b99;
+    --background: #f3f5f7;
+    --text: #263343;
+    --border: #e1e6eb;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.8;
+    direction: rtl;
+}
+
+/* القائمة الرئيسية */
+
+.topbar {
+    background: #263343;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #00000015;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+nav button {
+    color: white;
+    background: transparent;
+    border: none;
+}
+
+nav button:hover {
+    background: #39495b;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 18px;
+    min-height: 80vh;
+}
+
+/* الواجهة الرئيسية */
+
+.hero {
+    background: linear-gradient(120deg, #2386bd, #16577e);
+    color: white;
+    padding: 45px 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.hero p {
+    color: #e5f4ff;
+    margin-bottom: 0;
+}
+
+/* البطاقات */
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px #00000005;
+}
+
+.project {
+    transition: box-shadow 0.2s;
+}
+
+.project:hover {
+    box-shadow: 0 5px 20px #0000000d;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+p {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* الأزرار */
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 17px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 3px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #edf3f8;
+}
+
+button.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+button.primary:hover {
+    background: var(--primary-dark);
+}
+
+button.danger {
+    background: #fff1f1;
+    color: #bd2929;
+    border-color: #f0bcbc;
+}
+
+button.danger:hover {
+    background: #ffe0e0;
+}
+
+/* الحقول والنماذج */
+
+input, textarea, select {
+    font-family: inherit;
+    font-size: 15px;
+    width: 100%;
+    border: 1px solid #d6dce3;
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    color: var(--text);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #2386bd55;
+    border-color: var(--primary);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.auth {
+    max-width: 500px;
+    margin: 35px auto;
+}
+
+.search, .chatForm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search input,
+.chatForm input {
+    flex: 1;
+    min-width: 0;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* أسماء وصور المستخدمين */
+
+.person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.person strong {
+    color: var(--primary);
+}
+
+.person:hover strong {
+    text-decoration: underline;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.placeholder {
+    background: #e8eef4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+small {
+    display: block;
+    color: #7a8795;
+    font-size: 12px;
+}
+
+/* معلومات المشاريع */
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: #657383;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    background: #e8f3ec;
+    color: #27834a;
+    font-size: 13px;
+}
+
+.clickable {
+    cursor: pointer;
+    color: var(--primary);
+}
+
+.clickable:hover {
+    color: var(--primary-dark);
+}
+
+/* الخدمات ومعرض الأعمال */
+
+.serviceGrid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(250px, 1fr)
+    );
+    gap: 18px;
+}
+
+.serviceImage {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+/* الملف الشخصي */
+
+.profile {
+    overflow: hidden;
+}
+
+.cover {
+    height: 230px;
+    background: linear-gradient(120deg, #2386bd, #263343);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profileInfo {
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.profileInfo .avatar {
+    width: 110px;
+    height: 110px;
+    border: 5px solid white;
+    margin-top: -55px;
+    position: relative;
+    font-size: 45px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.profileInfo h1 {
+    margin: 10px 0;
+}
+
+.stars {
+    color: #d99a16;
+    font-size: 21px;
+}
+
+/* المحادثات */
+
+.chatMessages {
+    height: 430px;
+    overflow-y: auto;
+    background: #f4f6f8;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.message {
+    padding: 10px 16px;
+    border-radius: 12px;
+    max-width: 80%;
+    overflow-wrap: anywhere;
+}
+
+.message p {
+    margin: 0;
+}
+
+.message.mine {
+    align-self: flex-start;
+    background: #2386bd;
+    color: white;
+}
+
+.message.mine small {
+    color: #e1f0fa;
+}
+
+.message.theirs {
+    align-self: flex-end;
+    background: white;
+    border: 1px solid var(--border);
+}
+
+/* الإشعارات */
+
+#notificationCount:not(:empty) {
+    background: #e53935;
+    color: white;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* لوحة تحكم المدير */
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(150px, 1fr)
+    );
+    gap: 15px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat h2 {
+    color: var(--primary);
+    font-size: 30px;
+}
+
+.tableWrap {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: right;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    background: #f0f4f7;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+a {
+    color: var(--primary);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #263343;
+    color: white;
+    margin-top: 30px;
+}
+
+/* دعم الجوال */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 12px;
+        position: static;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .container {
+        padding: 0 10px;
+        margin-top: 15px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 25px 18px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .cover {
+        height: 150px;
+    }
+
+    .chatMessages {
+        height: 350px;
+        padding: 12px;
+    }
+
+    nav button {
+        padding: 7px;
+        font-size: 12px;
+    }
+
+    .serviceGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .meta {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+
+    .sectionHeader h2 {
+        font-size: 19px;
+    }
+}
+
+
+
+
+
+/* ========================================
+   ABU KANAN - PREMIUM DESIGN
+======================================== */
+
+:root {
+    --ak-primary: #6366f1;
+    --ak-secondary: #2563eb;
+    --ak-accent: #06b6d4;
+    --ak-bg: #f1f5f9;
+    --ak-surface: #ffffff;
+    --ak-text: #172033;
+    --ak-muted: #64748b;
+    --ak-border: #e2e8f0;
+    --ak-radius: 18px;
+    --ak-shadow: 0 8px 30px rgba(15,23,42,.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    isolation: isolate;
+    font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+    color: var(--ak-text);
+    background: var(--ak-bg);
+    transition: background .35s, color .35s;
+}
+
+/* ========================================
+   ANIMATED BACKGROUND
+======================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(99,102,241,.16),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(6,182,212,.14),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(37,99,235,.12),
+            transparent 40%
+        );
+
+    background-size: 180% 180%;
+    animation: akBackground 18s ease infinite;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            rgba(99,102,241,.12) 1px,
+            transparent 1px
+        );
+
+    background-size: 28px 28px;
+    animation: akDots 35s linear infinite;
+}
+
+@keyframes akBackground {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes akDots {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 280px 280px;
+    }
+}
+
+/* ========================================
+   HEADER & NAVIGATION
+======================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 15px 4%;
+
+    background: rgba(15,23,42,.96);
+    color: white;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 5px 25px rgba(0,0,0,.16);
+}
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #67e8f9,
+        #a5b4fc,
+        #ffffff
+    );
+
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: akLogo 5s linear infinite;
+}
+
+@keyframes akLogo {
+    to {
+        background-position: 300% center;
+    }
+}
+
+.topbar button,
+.topbar a {
+    width: auto;
+    margin: 0;
+    padding: 10px 14px;
+    color: #e2e8f0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.topbar button:hover,
+.topbar a:hover {
+    color: white;
+    background: rgba(255,255,255,.12);
+    border-color: rgba(255,255,255,.15);
+}
+
+/* ========================================
+   SECONDARY TOOLBAR
+======================================== */
+
+.ak-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 12px 4%;
+
+    background: var(--ak-surface);
+    border-bottom: 1px solid var(--ak-border);
+    box-shadow: var(--ak-shadow);
+}
+
+.ak-toolbar button,
+.ak-toolbar select {
+    width: auto;
+    margin: 0;
+    min-height: 40px;
+    font-size: 13px;
+}
+
+/* ========================================
+   MAIN CONTAINER
+======================================== */
+
+.container {
+    width: min(94%, 1350px);
+    max-width: 1350px;
+    margin: 30px auto;
+    animation: akPage .45s ease both;
+}
+
+@keyframes akPage {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 260px;
+    padding: 55px 30px;
+    margin-bottom: 30px;
+
+    border: none;
+    border-radius: 26px;
+
+    color: white;
+    text-align: center;
+
+    background: linear-gradient(
+        -45deg,
+        #0f172a,
+        #1e3a8a,
+        #4338ca,
+        #0891b2
+    );
+
+    background-size: 400% 400%;
+
+    animation: akHero 12s ease infinite;
+
+    box-shadow: 0 15px 45px rgba(37,99,235,.2);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.09);
+}
+
+.hero::before {
+    width: 280px;
+    height: 280px;
+    top: -100px;
+    right: -70px;
+
+    animation: akFloat 7s ease-in-out infinite;
+}
+
+.hero::after {
+    width: 220px;
+    height: 220px;
+    bottom: -100px;
+    left: -40px;
+
+    animation: akFloat 9s ease-in-out infinite reverse;
+}
+
+.hero h1,
+.hero h2 {
+    color: white;
+    font-size: clamp(26px, 4vw, 44px);
+    margin: 0 0 18px;
+    line-height: 1.5;
+}
+
+.hero p {
+    color: #e0e7ff;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+@keyframes akHero {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes akFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(25px) rotate(12deg);
+    }
+}
+
+/* ========================================
+   CARDS & PROJECTS
+======================================== */
+
+.card,
+.project,
+.ak-panel,
+.ak-stat,
+.stat {
+    position: relative;
+
+    background: var(--ak-surface);
+    color: var(--ak-text);
+
+    border: 1px solid var(--ak-border);
+    border-radius: var(--ak-radius);
+
+    padding: 22px;
+    margin-bottom: 18px;
+
+    box-shadow: var(--ak-shadow);
+
+    transition:
+        transform .3s,
+        box-shadow .3s,
+        border-color .3s,
+        background .3s;
+}
+
+.card:hover,
+.project:hover,
+.ak-stat:hover,
+.stat:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(99,102,241,.45);
+
+    box-shadow: 0 15px 35px rgba(99,102,241,.12);
+}
+
+.project {
+    border-inline-start: 4px solid var(--ak-primary);
+}
+
+.card h2,
+.card h3,
+.project h2,
+.project h3 {
+    margin-top: 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.card p,
+.project p {
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.meta {
+    color: var(--ak-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+button,
+.primary {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 42px;
+    padding: 11px 20px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        var(--ak-primary),
+        var(--ak-secondary)
+    );
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform .22s,
+        box-shadow .22s,
+        opacity .22s;
+}
+
+button:hover:not(:disabled),
+.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(99,102,241,.28);
+}
+
+button:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255,255,255,.22) 50%,
+        transparent 75%
+    );
+
+    transform: translateX(-120%);
+    transition: transform .65s;
+    pointer-events: none;
+}
+
+button:hover:not(:disabled)::after {
+    transform: translateX(120%);
+}
+
+.danger,
+.ak-danger {
+    background: linear-gradient(
+        135deg,
+        #ef4444,
+        #b91c1c
+    ) !important;
+
+    color: white !important;
+}
+
+/* ========================================
+   INPUTS & REGISTRATION
+======================================== */
+
+input,
+textarea,
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    margin: 7px 0 15px;
+
+    border: 1px solid var(--ak-border);
+    border-radius: 11px;
+
+    background: var(--ak-surface);
+    color: var(--ak-text);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color .25s,
+        box-shadow .25s,
+        background .25s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--ak-primary);
+
+    box-shadow: 0 0 0 4px rgba(99,102,241,.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--ak-muted);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    accent-color: var(--ak-primary);
+}
+
+input[type="range"] {
+    accent-color: var(--ak-primary);
+    padding: 0;
+    box-shadow: none;
+}
+
+input[type="file"] {
+    border-style: dashed;
+    padding: 16px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    color: var(--ak-text);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.auth {
+    width: min(100%, 530px);
+    margin: 40px auto;
+    padding: 32px;
+
+    background: var(--ak-surface);
+
+    border: 1px solid var(--ak-border);
+    border-top: 4px solid var(--ak-primary);
+    border-radius: 24px;
+
+    box-shadow: 0 20px 60px rgba(15,23,42,.12);
+
+    animation: akAuth .5s ease both;
+}
+
+.auth h1,
+.auth h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 10px;
+}
+
+@keyframes akAuth {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========================================
+   SEARCH
+======================================== */
+
+.search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 12px;
+
+    background: var(--ak-surface);
+    border: 1px solid var(--ak-border);
+    border-radius: 15px;
+
+    box-shadow: var(--ak-shadow);
+}
+
+.search input {
+    flex: 1;
+    width: auto;
+    min-width: 140px;
+    margin: 0;
+}
+
+.search button {
+    width: auto;
+    margin: 0;
+}
+
+/* ========================================
+   SERVICES
+======================================== */
+
+.serviceGrid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.serviceGrid .card {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.serviceImage {
+    display: block;
+    width: 100%;
+    height: 210px;
+
+    object-fit: cover;
+    border-radius: 14px;
+
+    transition:
+        transform .45s,
+        filter .45s;
+}
+
+.card:hover .serviceImage {
+    transform: scale(1.025);
+    filter: saturate(1.1);
+}
+
+/* ========================================
+   PROFILE & AVATARS
+======================================== */
+
+.profile {
+    overflow: hidden;
+
+    background: var(--ak-surface);
+
+    border: 1px solid var(--ak-border);
+    border-radius: 24px;
+
+    box-shadow: var(--ak-shadow);
+}
+
+.cover {
+    width: 100%;
+    height: clamp(160px, 25vw, 300px);
+
+    object-fit: cover;
+    background: linear-gradient(
+        135deg,
+        #172554,
+        #6366f1,
+        #06b6d4
+    );
+}
+
+.profileInfo {
+    position: relative;
+    padding: 24px;
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 52px;
+
+    border: 3px solid var(--ak-surface);
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    box-shadow: 0 0 0 2px rgba(99,102,241,.2);
+
+    transition:
+        transform .3s,
+        box-shadow .3s;
+}
+
+.avatar:hover {
+    transform: scale(1.08);
+
+    box-shadow: 0 0 0 4px rgba(99,102,241,.25);
+}
+
+.profileInfo .avatar {
+    width: 110px;
+    height: 110px;
+}
+
+.placeholder {
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #2563eb
+    );
+
+    color: white;
+    font-weight: 700;
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin: 12px 0;
+}
+
+.clickable {
+    cursor: pointer;
+    transition: color .2s;
+}
+
+.clickable:hover {
+    color: var(--ak-primary);
+}
+
+.stars {
+    color: #eab308;
+    letter-spacing: 2px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 12px;
+
+    background: rgba(99,102,241,.1);
+    color: var(--ak-primary);
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Online indicator - for real online status */
+
+.online-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+
+    background: #22c55e;
+    border-radius: 50%;
+
+    animation: akPulse 2s infinite;
+}
+
+@keyframes akPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(34,197,94,.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(34,197,94,0);
+    }
+}
+
+/* ========================================
+   CHAT SYSTEM
+======================================== */
+
+.chatMessages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    height: clamp(280px, 55vh, 550px);
+
+    overflow-y: auto;
+    padding: 20px;
+
+    background: var(--ak-bg);
+
+    border: 1px solid var(--ak-border);
+    border-radius: 18px;
+}
+
+.message {
+    width: fit-content;
+    max-width: 80%;
+    padding: 12px 16px;
+
+    border-radius: 16px;
+
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.mine {
+    align-self: flex-end;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #2563eb
+    );
+
+    color: white;
+}
+
+.theirs {
+    align-self: flex-start;
+    background: var(--ak-surface);
+    color: var(--ak-text);
+
+    border: 1px solid var(--ak-border);
+}
+
+.chatForm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.chatForm input {
+    flex: 1;
+    margin: 0;
+}
+
+.chatForm button {
+    width: auto;
+    margin: 0;
+}
+
+/* ========================================
+   ADMIN DASHBOARD
+======================================== */
+
+.statsGrid,
+.ak-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+
+    gap: 16px;
+}
+
+.stat,
+.ak-stat {
+    overflow: hidden;
+    margin: 0;
+
+    border-top: 3px solid var(--ak-primary);
+}
+
+.stat h2,
+.stat h3,
+.ak-stat h2 {
+    color: var(--ak-primary);
+    font-size: 27px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.stat span,
+.ak-stat span {
+    color: var(--ak-muted);
+    font-size: 13px;
+}
+
+.tableWrap,
+.ak-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 14px;
+}
+
+table,
+.ak-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    background: #1e293b;
+    color: white;
+    font-weight: 600;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: start;
+    border-bottom: 1px solid var(--ak-border);
+}
+
+tbody tr {
+    transition: background .2s;
+}
+
+tbody tr:hover {
+    background: rgba(99,102,241,.06);
+}
+
+td button {
+    margin: 3px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+/* ========================================
+   WALLET
+======================================== */
+
+.ak-wallet,
+.ak-wallet-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    background: linear-gradient(
+        -45deg,
+        #0f172a,
+        #312e81,
+        #2563eb,
+        #0891b2
+    );
+
+    background-size: 400% 400%;
+
+    animation: akHero 12s ease infinite;
+
+    color: white;
+
+    box-shadow: 0 15px 35px rgba(37,99,235,.2);
+}
+
+.ak-wallet h1,
+.ak-wallet-card h1 {
+    color: white;
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 10px 0 22px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ak-wallet p,
+.ak-wallet-card p {
+    color: #dbeafe;
+}
+
+.ak-actions {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.ak-actions button {
+    flex: 1;
+}
+
+/* ========================================
+   MODALS & NOTIFICATIONS
+======================================== */
+
+.ak-overlay {
+    background: rgba(15,23,42,.65);
+    backdrop-filter: blur(7px);
+}
+
+.ak-modal {
+    background: var(--ak-surface);
+    color: var(--ak-text);
+
+    border: 1px solid var(--ak-border);
+    border-radius: 24px;
+
+    box-shadow: 0 30px 80px rgba(0,0,0,.25);
+
+    animation: akModalIn .3s ease both;
+}
+
+@keyframes akModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.ak-toast {
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.2);
+
+    animation: akToastIn .35s ease both;
+}
+
+@keyframes akToastIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#ak-canvas {
+    display: block;
+    margin: 15px auto;
+
+    max-width: 100%;
+
+    border: 2px solid var(--ak-primary);
+    border-radius: 14px;
+}
+
+/* ========================================
+   SKELETON LOADING
+======================================== */
+
+.skeleton {
+    min-height: 18px;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #e2e8f0 25%,
+        #f8fafc 50%,
+        #e2e8f0 75%
+    );
+
+    background-size: 200% 100%;
+
+    animation: akSkeleton 1.5s infinite;
+}
+
+@keyframes akSkeleton {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+html.ak-dark {
+    color-scheme: dark;
+
+    --ak-bg: #0b1120;
+    --ak-surface: #172033;
+    --ak-text: #e2e8f0;
+    --ak-muted: #a1aec2;
+    --ak-border: #2b3850;
+    --ak-primary: #818cf8;
+    --ak-secondary: #2563eb;
+
+    --ak-shadow:
+        0 8px 30px rgba(0,0,0,.2);
+}
+
+html.ak-dark body {
+    background: var(--ak-bg);
+    color: var(--ak-text);
+}
+
+html.ak-dark .card,
+html.ak-dark .project,
+html.ak-dark .auth,
+html.ak-dark .profile,
+html.ak-dark .ak-toolbar,
+html.ak-dark .ak-modal,
+html.ak-dark .ak-stat,
+html.ak-dark .ak-panel,
+html.ak-dark .stat {
+    background: var(--ak-surface);
+    color: var(--ak-text);
+    border-color: var(--ak-border);
+}
+
+html.ak-dark input,
+html.ak-dark textarea,
+html.ak-dark select {
+    background: #111827;
+    color: var(--ak-text);
+    border-color: var(--ak-border);
+}
+
+html.ak-dark .skeleton {
+    background: linear-gradient(
+        90deg,
+        #1e293b,
+        #334155,
+        #1e293b
+    );
+
+    background-size: 200% 100%;
+}
+
+/* ========================================
+   SCROLLBAR & ACCESSIBILITY
+======================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #818cf8;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ak-bg);
+}
+
+::selection {
+    background: #6366f1;
+    color: white;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .topbar {
+        justify-content: center;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .topbar nav {
+        justify-content: center;
+    }
+
+    .topbar button,
+    .topbar a {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .hero {
+        padding: 35px 18px;
+        min-height: 220px;
+        border-radius: 18px;
+    }
+
+    .card,
+    .project,
+    .auth {
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    .auth {
+        margin: 20px auto;
+    }
+
+    .ak-toolbar {
+        padding: 10px;
+        gap: 6px;
+    }
+
+    .ak-toolbar button,
+    .ak-toolbar select {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .serviceGrid {
+        gap: 14px;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+
+    .profileInfo {
+        padding: 18px;
+    }
+
+    .ak-modal {
+        padding: 15px;
+        max-height: 92vh;
+    }
+
+    .ak-wallet,
+    .ak-wallet-card {
+        padding: 20px;
+    }
+
+    .statsGrid,
+    .ak-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .ak-stat,
+    .stat {
+        padding: 12px;
+    }
+
+    .ak-stat h2,
+    .stat h2 {
+        font-size: 21px;
+    }
+}
+
+/* Reduce motion when requested */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .card:hover,
+    .project:hover,
+    button:hover,
+    button:active {
+        transform: none !important;
+    }
+}
+
+
+/* Sticky modal close button */
+
+.ak-modal .ak-header {
+    position: sticky;
+    top: -24px;
+    z-index: 100;
+    background: var(--ak-surface);
+    padding: 15px 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--ak-border);
+}
+
+.ak-modal .ak-header button {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: #ef4444;
+    color: white;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .25s ease;
+}
+
+.ak-modal .ak-header button:hover {
+    background: #b91c1c;
+    transform: rotate(90deg);
+    box-shadow: 0 5px 15px rgba(239,68,68,.3);
+}
+
+@media (max-width: 768px) {
+    .ak-modal .ak-header {
+        top: -15px;
+    }
+}
+
+.guest-access {
+    text-align: center;
+    padding: 25px;
+    animation: guestEnter .4s ease;
+}
+
+.guest-lock {
+    font-size: 65px;
+    margin: 15px;
+    animation: lockFloat 2s ease-in-out infinite;
+}
+
+.guest-access button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.offer-summary {
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 18px;
+    background: var(--ak-surface, #fff);
+    border: 1px solid #22c55e;
+    animation: guestEnter .4s ease;
+}
+
+.offer-summary p {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+}
+
+#offer-net {
+    color: #22c55e;
+    font-size: 24px;
+}
+
+@keyframes lockFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes guestEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guest-lock,
+    .guest-access,
+    .offer-summary {
+        animation: none;
+    }
+}
+
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-inline-start: auto;
+}
+
+.topbar nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.icon-button {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 23px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+
+.icon-button:hover {
+    transform: scale(1.12);
+    background: #6366f1;
+}
+
+.icon-button:active {
+    transform: scale(.88);
+}
+
+#notificationCount:not(:empty) {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ef4444;
+    color: white;
+    font-size: 11px;
+    border-radius: 20px;
+    padding: 3px 6px;
+}
+
+button, input, select, textarea, .card {
+    transition-duration: .15s !important;
+}
+
+.hero {
+    animation-duration: 4s !important;
+}
+
+body::before {
+    animation-duration: 6s !important;
+}
+
+.ak-modal, .container {
+    animation-duration: .2s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
+/* NEW REGISTRATION */
+
+.new-register {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px;
+    border-radius: 24px;
+    animation: registerEnter .25s ease;
+}
+
+.new-register h1 {
+    text-align: center;
+    color: #6366f1;
+}
+
+.new-register form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.new-register input,
+.new-register select {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: .15s ease;
+}
+
+.new-register input:focus,
+.new-register select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px #6366f122;
+    outline: none;
+}
+
+.phone-row {
+    display: flex;
+    gap: 8px;
+    direction: ltr;
+}
+
+.phone-row select {
+    width: 145px;
+    flex-shrink: 0;
+}
+
+.phone-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-field input {
+    padding-inline-end: 55px;
+}
+
+.password-field button {
+    position: absolute;
+    inset-inline-end: 6px;
+    width: 42px;
+    height: 38px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.password-meter {
+    height: 8px;
+    background: #cbd5e1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#passwordBar {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    transition: width .18s, background .18s;
+}
+
+.password-rules {
+    padding: 15px;
+    border-radius: 14px;
+    background: #64748b12;
+}
+
+.password-rules p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: #94a3b8;
+    transition: .15s;
+}
+
+.password-rules .rule-valid {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.account-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.account-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 15px 8px;
+    border: 2px solid #94a3b844;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.account-option input {
+    width: 18px;
+    min-height: 18px;
+    accent-color: #6366f1;
+}
+
+.account-option:has(input:checked) {
+    border-color: #6366f1;
+    background: #6366f115;
+}
+
+.account-option:hover {
+    transform: translateY(-3px);
+    border-color: #6366f1;
+}
+
+.account-option small {
+    font-size: 11px;
+}
+
+#registerSubmit {
+    min-height: 50px;
+    font-size: 17px;
+    border-radius: 14px;
+    margin-top: 15px;
+}
+
+#registerSubmit:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+@keyframes registerEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .new-register {
+        padding: 18px;
+    }
+
+    .account-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .new-register,
+    .new-register * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+.register-cover {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg, #6366f1, #2563eb, #06b6d4
+    );
+    background-size: 200% 200%;
+    animation: coverMove 3s ease infinite alternate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+}
+
+.register-avatar {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #6366f1;
+    border: 5px solid white;
+    margin: -55px auto 10px;
+    z-index: 2;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    transition: transform .15s ease;
+}
+
+.register-avatar:hover {
+    transform: scale(1.08);
+}
+
+.register-cover img,
+.register-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.register-cover img[hidden],
+.register-avatar img[hidden] {
+    display: none;
+}
+
+@keyframes coverMove {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .register-cover {
+        animation: none;
+    }
+    .register-avatar {
+        transition: none;
+    }
+}
+
+
+
+/* ABU KANAN - INTERFACE IMPROVEMENTS */
+
+html[dir="rtl"] body {
+    direction: rtl;
+}
+
+html[dir="ltr"] body {
+    direction: ltr;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* تحسين التسجيل */
+
+.auth.new-register {
+    width: min(100%, 650px);
+    max-width: 650px;
+}
+
+.new-register form {
+    gap: 8px;
+}
+
+.new-register form label {
+    margin: 5px 0 0;
+}
+
+.new-register form input,
+.new-register form select {
+    margin: 0 0 6px;
+}
+
+.new-register .account-option input {
+    width: 18px;
+    min-height: 18px;
+}
+
+.new-register .phone-row select {
+    width: 145px;
+}
+
+.new-register .password-field button {
+    padding: 0;
+    margin: 0;
+    color: var(--ak-text);
+}
+
+/* تحسين أداء الأنيميشن */
+
+body::after {
+    animation: none;
+}
+
+body::before {
+    animation-duration: 20s !important;
+}
+
+.hero {
+    animation-duration: 15s !important;
+}
+
+.card:not(.project):hover {
+    transform: none;
+}
+
+.project:hover {
+    transform: translateY(-3px);
+}
+
+/* تحسين أيقونات الإشعارات */
+
+.topbar .icon-button {
+    overflow: visible;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+#notificationCount {
+    z-index: 5;
+}
+
+/* تصميم صفحات المشاريع */
+
+.market-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.market-sidebar {
+    position: sticky;
+    top: 100px;
+    padding: 22px;
+    background: var(--ak-surface);
+    border: 1px solid var(--ak-border);
+    border-radius: 18px;
+}
+
+.market-content {
+    min-width: 0;
+    animation: marketPage .25s ease both;
+}
+
+@keyframes marketPage {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* تصميم العروض */
+
+.offer-card {
+    background: var(--ak-surface);
+    border: 1px solid var(--ak-border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 16px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.offer-card:hover {
+    border-color: var(--ak-primary);
+    box-shadow: var(--ak-shadow);
+}
+
+.offer-price {
+    color: #16a34a;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* القائمة النشطة */
+
+.topbar button.active {
+    background: #6366f1;
+    color: white;
+}
+
+/* دعم الجوال */
+
+@media (max-width: 850px) {
+    .market-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .market-sidebar {
+        position: static;
+    }
+
+    .topbar nav {
+        flex-basis: 100%;
+        justify-content: center;
+    }
+
+    .header-icons {
+        margin-inline-start: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    .new-register .phone-row select {
+        width: 105px;
+    }
+
+    .auth.new-register {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   ABU KANAN - ADVANCED MOTION SYSTEM
+========================================= */
+
+/* حركة دخول الصفحات */
+
+.container {
+    animation: akMotionPage .45s ease-out both !important;
+}
+
+@keyframes akMotionPage {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* النصوص الرئيسية المتحركة */
+
+.hero h1,
+.hero h2 {
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #67e8f9,
+        #c4b5fd,
+        #ffffff
+    );
+    background-size: 300% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: akMotionText 4s linear infinite;
+}
+
+@keyframes akMotionText {
+    to {
+        background-position: 300% center;
+    }
+}
+
+.hero p {
+    animation: akMotionEnter .7s ease both;
+    animation-delay: .15s;
+}
+
+/* ظهور المشاريع والخدمات */
+
+.project,
+.serviceGrid > .card,
+.offer-card,
+.stat,
+.ak-stat {
+    animation: akMotionEnter .4s ease both;
+}
+
+@keyframes akMotionEnter {
+    from {
+        opacity: 0;
+        translate: 0 18px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.project:nth-child(2),
+.serviceGrid > .card:nth-child(2),
+.offer-card:nth-child(2) {
+    animation-delay: .06s;
+}
+
+.project:nth-child(3),
+.serviceGrid > .card:nth-child(3),
+.offer-card:nth-child(3) {
+    animation-delay: .12s;
+}
+
+.project:nth-child(4),
+.serviceGrid > .card:nth-child(4),
+.offer-card:nth-child(4) {
+    animation-delay: .18s;
+}
+
+.project:nth-child(5),
+.serviceGrid > .card:nth-child(5) {
+    animation-delay: .24s;
+}
+
+/* عناوين الصفحات */
+
+.sectionHeader h2,
+.market-content > h1,
+.profileInfo h1,
+.auth h1 {
+    animation: akMotionEnter .5s ease both;
+}
+
+/* خط متحرك أسفل القائمة */
+
+.topbar nav > button {
+    position: relative;
+}
+
+.topbar nav > button::before {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    border-radius: 10px;
+    background: #67e8f9;
+    transition: width .25s, left .25s;
+}
+
+.topbar nav > button:hover::before,
+.topbar nav > button.active::before {
+    width: 80%;
+    left: 10%;
+}
+
+/* لمعان الأزرار الرئيسية */
+
+button.primary::after {
+    animation: akMotionShine 5s ease infinite;
+}
+
+@keyframes akMotionShine {
+    0%, 75% {
+        transform: translateX(-130%);
+    }
+    95%, 100% {
+        transform: translateX(130%);
+    }
+}
+
+/* الإشعارات */
+
+#notificationCount:not(:empty) {
+    animation: akMotionNotification 1.8s infinite;
+}
+
+@keyframes akMotionNotification {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.18);
+        box-shadow: 0 0 12px #ef444488;
+    }
+}
+
+.icon-button:has(#notificationCount:not(:empty)) {
+    animation: akMotionBell 3s infinite;
+}
+
+@keyframes akMotionBell {
+    0%, 80%, 100% {
+        rotate: 0deg;
+    }
+    85% {
+        rotate: 12deg;
+    }
+    90% {
+        rotate: -12deg;
+    }
+    95% {
+        rotate: 6deg;
+    }
+}
+
+/* الصور الشخصية */
+
+.avatar:hover {
+    transform: scale(1.1) rotate(4deg);
+    box-shadow: 0 0 18px #6366f166;
+}
+
+.register-avatar {
+    animation: akMotionGlow 3s ease infinite;
+}
+
+@keyframes akMotionGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 #6366f144;
+    }
+    50% {
+        box-shadow: 0 0 0 8px #6366f122;
+    }
+}
+
+/* صور الخدمات */
+
+.serviceGrid .card:hover .serviceImage {
+    transform: scale(1.035);
+    filter: saturate(1.2);
+}
+
+/* حركة حقول التسجيل */
+
+.new-register input:focus,
+.new-register select:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #6366f122;
+}
+
+.new-register .account-option:has(input:checked) {
+    animation: akMotionSelect .3s ease;
+}
+
+@keyframes akMotionSelect {
+    0%, 100% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.035;
+    }
+}
+
+/* حركة المحفظة */
+
+.ak-wallet,
+.ak-wallet-card {
+    isolation: isolate;
+}
+
+.ak-wallet::before,
+.ak-wallet-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 220px;
+    height: 220px;
+    top: -80px;
+    right: -50px;
+    border-radius: 50%;
+    background: #ffffff18;
+    pointer-events: none;
+    animation: akMotionFloat 5s ease-in-out infinite;
+}
+
+@keyframes akMotionFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(30px);
+    }
+}
+
+/* لوحة تحكم المدير */
+
+.stat h2,
+.ak-stat h2,
+.offer-price {
+    animation: akMotionNumber .5s ease both;
+}
+
+@keyframes akMotionNumber {
+    from {
+        opacity: 0;
+        scale: .85;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* تأثير على أسماء المستخدمين */
+
+.person strong {
+    transition: color .25s, translate .25s;
+}
+
+.person:hover strong {
+    color: var(--ak-primary);
+    translate: 0 -2px;
+}
+
+/* النوافذ المنبثقة */
+
+.ak-modal {
+    animation: akMotionModal .35s ease both !important;
+}
+
+@keyframes akMotionModal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* حركة الخلفية */
+
+body::before {
+    animation-duration: 12s !important;
+}
+
+.hero {
+    animation-duration: 7s !important;
+}
+
+/* تحسين الأداء على الجوال */
+
+@media (max-width: 768px) {
+    body::before {
+        animation-duration: 25s !important;
+    }
+
+    button.primary::after {
+        animation: none;
+    }
+}
+
+/* احترام إعدادات تقليل الحركة */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        translate: none !important;
+        rotate: none !important;
+        scale: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+
+/* ABU KANAN - PROFESSIONAL MARKETPLACE */
+
+.ak-pro-project {
+    position: relative;
+    background: var(--ak-surface, #fff);
+    border: 1px solid var(--ak-border, #e2e8f0);
+    border-radius: 20px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    transition: box-shadow .2s, border-color .2s;
+}
+
+.ak-pro-project:hover {
+    border-color: #6366f1;
+    box-shadow: 0 12px 30px #6366f115;
+}
+
+.ak-pro-project .project {
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+    background: transparent;
+    transform: none;
+}
+
+.ak-project-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #94a3b825;
+}
+
+.ak-category {
+    background: #6366f115;
+    color: #6366f1;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ak-project-top button {
+    background: transparent;
+    color: #6366f1;
+    border: 1px solid #6366f140;
+    border-radius: 9px;
+}
+
+.ak-project-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 20px 20px;
+}
+
+.ak-project-skills span {
+    background: #64748b12;
+    border: 1px solid #64748b25;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 12px;
+    transition: transform .2s;
+}
+
+.ak-project-skills span:hover {
+    transform: translateY(-3px);
+    color: #6366f1;
+}
+
+.serviceGrid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 22px;
+}
+
+.search {
+    padding: 15px;
+    border-radius: 16px;
+    background: var(--ak-surface, #fff);
+    border: 1px solid var(--ak-border, #e2e8f0);
+}
+
+@media (max-width: 600px) {
+    .ak-project-top {
+        padding: 12px;
+    }
+
+    .ak-project-skills {
+        padding: 0 12px 15px;
+    }
+}
+
+
+
+/* =====================================
+   KANANWORK - PROFESSIONAL UI
+===================================== */
+
+:root {
+    --ak-primary: #2563eb;
+    --ak-secondary: #1d4ed8;
+    --ak-accent: #14b8a6;
+    --ak-radius: 16px;
+    --ak-shadow: 0 5px 22px #0f172a0c;
+}
+
+html[dir="rtl"] body {
+    direction: rtl;
+    font-family: "Cairo", sans-serif;
+}
+
+html[dir="ltr"] body {
+    direction: ltr;
+    font-family: "Inter", sans-serif;
+}
+
+body::before,
+body::after {
+    animation: none !important;
+    opacity: .45;
+}
+
+/* HEADER */
+
+.topbar {
+    background: #0f172a;
+    padding: 12px 4%;
+    min-height: 70px;
+    gap: 15px;
+}
+
+.topbar .brand {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.topbar nav button {
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.topbar nav button:hover {
+    background: #ffffff15;
+}
+
+/* LOGIN AND REGISTER */
+
+.auth {
+    width: min(100%, 460px);
+    padding: 28px;
+    margin: 25px auto;
+    border-radius: 22px;
+}
+
+.auth.new-register {
+    width: min(100%, 650px);
+}
+
+.auth form {
+    gap: 8px;
+}
+
+.auth form label {
+    margin: 4px 0;
+}
+
+.auth form input,
+.auth form select {
+    margin: 0 0 8px;
+    min-height: 46px;
+}
+
+.auth button[type="submit"] {
+    background: #2563eb;
+    border-radius: 12px;
+}
+
+/* PROJECTS AND SERVICES */
+
+.project {
+    border-inline-start: 3px solid #2563eb;
+}
+
+.card {
+    border-radius: 16px;
+}
+
+.card:not(.project):hover {
+    transform: none;
+}
+
+.serviceImage {
+    height: 200px;
+    border-radius: 12px;
+}
+
+.person .avatar {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.person strong {
+    font-weight: 700;
+}
+
+/* DEMO ACCOUNT LABEL */
+
+.kw-demo-label {
+    display: inline-flex;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+/* WHATSAPP STYLE CHAT */
+
+.chatMessages {
+    direction: ltr;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    height: clamp(300px, 58vh, 650px);
+
+    padding: 22px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background-color: #efeae2;
+    background-image:
+        radial-gradient(
+            #b8b1a333 1px,
+            transparent 1px
+        );
+
+    background-size: 22px 22px;
+
+    border: 1px solid #ded8ce;
+    border-radius: 16px;
+
+    scroll-behavior: auto;
+}
+
+.chatMessages .message {
+    position: relative;
+    width: fit-content;
+    max-width: 76%;
+    padding: 10px 14px;
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 1px 2px #00000012;
+}
+
+.chatMessages .message.mine {
+    align-self: flex-end;
+    background: #d9fdd3;
+    color: #172b22;
+    border: none;
+    border-radius: 12px 3px 12px 12px;
+}
+
+.chatMessages .message.theirs {
+    align-self: flex-start;
+    background: #ffffff;
+    color: #172b22;
+    border: none;
+    border-radius: 3px 12px 12px 12px;
+}
+
+.chatMessages .message p {
+    direction: inherit;
+    unicode-bidi: plaintext;
+    text-align: start;
+    margin: 0;
+}
+
+.chatMessages .message small,
+.chatMessages .message.mine small {
+    color: #667781;
+    font-size: 10px;
+    text-align: right;
+    margin-top: 5px;
+}
+
+/* MESSAGE INPUT */
+
+.chatForm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #f0f2f5;
+    border-radius: 18px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.chatForm input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+
+    background: #ffffff;
+    color: #172b22;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 30px;
+
+    padding: 12px 18px;
+    margin: 0;
+}
+
+.chatForm button {
+    background: #008069;
+    color: white;
+    border-radius: 30px;
+    min-height: 48px;
+    padding: 10px 20px;
+    margin: 0;
+}
+
+.chatForm button:hover {
+    background: #006b57;
+}
+
+.chatForm button::after {
+    display: none;
+}
+
+/* DARK CHAT */
+
+html.ak-dark .chatMessages {
+    background-color: #0b141a;
+    border-color: #26353d;
+}
+
+html.ak-dark .chatMessages .message.mine {
+    background: #005c4b;
+    color: #ffffff;
+}
+
+html.ak-dark .chatMessages .message.theirs {
+    background: #202c33;
+    color: #ffffff;
+}
+
+html.ak-dark .chatMessages .message small {
+    color: #b6c4cc;
+}
+
+html.ak-dark .chatForm {
+    background: #202c33;
+}
+
+html.ak-dark .chatForm input {
+    background: #2a3942;
+    color: #ffffff;
+    border-color: #34454f;
+}
+
+/* CHAT HEADER - NEXT JS UPDATE */
+
+.kw-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #075e54;
+    color: white;
+    padding: 14px;
+    border-radius: 16px 16px 0 0;
+}
+
+.kw-chat-header .avatar {
+    width: 46px;
+    height: 46px;
+    border: 2px solid #ffffff;
+}
+
+.kw-chat-header small {
+    color: #d1fae5;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 10px;
+    }
+
+    .auth {
+        padding: 20px;
+    }
+
+    .chatMessages {
+        height: 55vh;
+        padding: 12px;
+    }
+
+    .chatMessages .message {
+        max-width: 88%;
+        font-size: 13px;
+    }
+
+    .chatForm {
+        padding: 7px;
+        gap: 6px;
+    }
+
+    .chatForm button {
+        padding: 10px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+
+
+html[dir="rtl"] body {
+    direction: rtl !important;
+    text-align: right;
+}
+
+html[dir="ltr"] body {
+    direction: ltr !important;
+    text-align: left;
+}
+
+html[dir="rtl"] .topbar {
+    direction: rtl;
+}
+
+html[dir="ltr"] .topbar {
+    direction: ltr;
+}
+
+.brand {
+    direction: ltr;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.phone-row {
+    direction: ltr !important;
+}
+
+
+/* ========================================
+   KANANWORK - FINAL INTERFACE ADDITIONS
+======================================== */
+
+/* صفحة الترحيب */
+
+.kw-welcome {
+    max-width: 480px;
+    margin: 55px auto;
+    padding: 35px;
+    text-align: center;
+    border-radius: 24px;
+}
+
+.kw-welcome h1 {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--ak-primary);
+    direction: ltr;
+}
+
+.kw-welcome h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.kw-welcome p {
+    color: var(--ak-muted);
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.kw-welcome button {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+.kw-welcome button:last-child {
+    background: transparent;
+    color: var(--ak-text);
+    border: 1px solid var(--ak-border);
+}
+
+/* زر الرجوع */
+
+.kw-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    margin-bottom: 18px;
+    background: var(--ak-surface);
+    color: var(--ak-text);
+    border: 1px solid var(--ak-border);
+    border-radius: 12px;
+}
+
+/* التحقق الأمني */
+
+.kw-captcha {
+    padding: 20px;
+    margin: 15px 0;
+    background: var(--ak-surface);
+    border: 1px solid var(--ak-border);
+    border-radius: 16px;
+}
+
+.kw-captcha-question {
+    text-align: center;
+    direction: ltr;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    padding: 18px;
+    margin: 10px 0;
+    color: var(--ak-primary);
+    background: var(--ak-bg);
+    border-radius: 12px;
+}
+
+.kw-captcha input {
+    text-align: center;
+    font-size: 19px;
+}
+
+.kw-captcha-refresh {
+    background: transparent;
+    color: var(--ak-primary);
+    border: 1px solid var(--ak-border);
+}
+
+/* الموافقة على الشروط */
+
+.kw-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    background: var(--ak-bg);
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.kw-terms input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    min-height: 19px;
+    flex-shrink: 0;
+    margin: 4px 0 0;
+}
+
+.kw-terms a {
+    color: var(--ak-primary);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* اختيار المهارات */
+
+.kw-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    min-height: 50px;
+    border: 1px solid var(--ak-border);
+    border-radius: 12px;
+}
+
+.kw-skill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    background: #2563eb18;
+    color: var(--ak-primary);
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.kw-skill button {
+    min-height: 24px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+    border-radius: 50%;
+}
+
+.kw-skill-suggestions {
+    max-height: 220px;
+    overflow-y: auto;
+    background: var(--ak-surface);
+    border: 1px solid var(--ak-border);
+    border-radius: 12px;
+}
+
+.kw-skill-suggestions button {
+    display: block;
+    width: 100%;
+    text-align: start;
+    margin: 0;
+    background: transparent;
+    color: var(--ak-text);
+}
+
+/* علامة التوثيق */
+
+.kw-verified {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    margin-inline-start: 5px;
+    background: #2563eb;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+/* صفحات الشروط والخصوصية والتعليمات */
+
+.kw-legal {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 30px;
+    line-height: 2;
+}
+
+.kw-legal h1,
+.kw-legal h2 {
+    color: var(--ak-primary);
+}
+
+/* نجاح التسجيل */
+
+.kw-success {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.kw-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    background: #16a34a;
+    color: white;
+    border-radius: 50%;
+    font-size: 42px;
+}
+
+.kw-success button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+}
+
+/* تحسين عرض الموقع على الجوال */
+
+@media (max-width: 600px) {
+
+    .kw-welcome,
+    .kw-success,
+    .kw-legal {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .kw-welcome h1 {
+        font-size: 30px;
+    }
+
+    .kw-captcha {
+        padding: 14px;
+    }
+
+    .new-register .phone-row select {
+        width: 115px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+    }
+}
+
+/* KANANWORK IDENTITY VERIFICATION */
+
+.kw-identity {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 28px;
+    border-radius: 20px;
+}
+
+.kw-identity h1 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.kw-identity form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kw-identity-upload {
+    border: 2px dashed #94a3b8;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.kw-identity-upload label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.kw-identity-upload img {
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 15px auto;
+}
+
+.kw-identity-upload img[hidden],
+#kwIdentityBack[hidden] {
+    display: none !important;
+}
+
+.kw-identity-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(160px, 1fr)
+    );
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.kw-identity-document {
+    padding: 15px;
+    border: 1px solid #94a3b8;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.kw-identity-document a {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.kw-identity-warning {
+    background: #ef444415;
+    color: #dc2626;
+    border: 1px solid #ef4444;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+@media (max-width: 600px) {
+
+    .kw-identity {
+        padding: 16px;
+        margin: 12px auto;
+    }
+
+    .kw-identity-upload {
+        padding: 12px;
+    }
+}
+
+
+/* KananWork Welcome Animation */
+
+.kw-welcome {
+    position: relative;
+    padding: 30px !important;
+    animation: kwWelcomeEnter .6s ease;
+}
+
+.kw-welcome-back {
+    display: block;
+    width: fit-content !important;
+    margin-bottom: 20px;
+    padding: 9px 18px !important;
+    border-radius: 10px;
+}
+
+.kw-welcome-icons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.kw-welcome-icons span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    font-size: 30px;
+    border-radius: 18px;
+    background: rgba(37, 99, 235, .09);
+    animation: kwFloatingIcon 3s ease-in-out infinite;
+}
+
+.kw-welcome-icons span:nth-child(2) {
+    animation-delay: .4s;
+}
+
+.kw-welcome-icons span:nth-child(3) {
+    animation-delay: .8s;
+}
+
+.kw-welcome-icons span:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+.kw-welcome-description {
+    line-height: 1.9;
+    margin: 15px 0 !important;
+}
+
+.kw-welcome-features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.kw-welcome-features span {
+    background: rgba(37, 99, 235, .08);
+    color: #2563eb;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.kw-welcome button {
+    transition: transform .2s, box-shadow .2s;
+}
+
+.kw-welcome button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #2563eb25;
+}
+
+@keyframes kwFloatingIcon {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes kwWelcomeEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kw-welcome,
+    .kw-welcome-icons span {
+        animation: none;
+    }
+}
+.kw-global-back {
+    margin-inline-start: 0 !important;
+    margin-inline-end: auto !important;
+    width: fit-content !important;
+    min-width: 110px;
+    min-height: 44px;
+    font-size: 16px;
+    position: sticky;
+    top: 90px;
+    z-index: 50;
+}
+
+html[dir="rtl"] .kw-global-back {
+    direction: rtl;
+}
+
+html[dir="ltr"] .kw-global-back {
+    direction: ltr;
+}
+
+.kw-welcome {
+    min-height: auto !important;
+    height: auto !important;
+    max-width: 550px;
+    padding: 24px !important;
+    margin: 20px auto !important;
+    gap: 12px !important;
+    justify-content: center !important;
+}
+
+.kw-welcome h1,
+.kw-welcome h2,
+.kw-welcome p {
+    margin: 10px 0 !important;
+}
+
+.kw-welcome-icons,
+.kw-welcome-features {
+    margin: 12px 0 !important;
+}
+
+.kw-welcome button {
+    min-height: 45px;
+    margin: 5px 0 !important;
+}
+
+
+.kw-offer-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 25px;
+}
+
+.kw-project-details {
+    padding: 25px;
+    min-width: 0;
+}
+
+.kw-project-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.kw-small-offer {
+    width: fit-content !important;
+    padding: 8px 18px !important;
+    font-size: 14px !important;
+    border-radius: 8px;
+}
+
+#kwOfferPanel {
+    position: sticky;
+    top: 100px;
+    min-width: 0;
+}
+
+#kwOfferPanel:empty {
+    display: none;
+}
+
+.kw-offer-layout:has(#kwOfferPanel:empty) {
+    grid-template-columns: 1fr;
+}
+
+#kwOfferCard {
+    padding: 25px;
+    animation: kwOfferEnter .4s ease;
+}
+
+#kwOfferCard input,
+#kwOfferCard textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#kwOfferCard textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+@keyframes kwOfferEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 800px) {
+
+    .kw-offer-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #kwOfferPanel {
+        position: static;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #kwOfferCard {
+        animation: none;
+    }
+}
+
+
+#kwOfferCard[hidden],
+.kw-offer-preview[hidden] {
+    display: none !important;
+}
+
+.kw-offer-layout:not(:has(#kwOfferCard:not([hidden]))) {
+    grid-template-columns: 1fr;
+}
+
+.kw-offer-preview {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+#kwOfferCard input[type="file"] {
+    border: 2px dashed #94a3b8;
+    padding: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#kwOfferCard label {
+    display: block;
+    font-weight: 600;
+    margin-top: 16px;
+}
+
+
+.kw-back,
+.kw-global-back,
+.kw-clear-back {
+
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    background: #2563eb !important;
+    color: #ffffff !important;
+
+    border: 2px solid #2563eb !important;
+    border-radius: 12px !important;
+
+    min-height: 48px;
+    min-width: 125px;
+
+    padding: 12px 24px !important;
+    margin: 12px 0 20px !important;
+
+    font-size: 16px !important;
+    font-weight: 700 !important;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(37,99,235,.25);
+
+    transition: transform .2s, background .2s;
+}
+
+.kw-back:hover,
+.kw-global-back:hover,
+.kw-clear-back:hover {
+
+    background: #1d4ed8 !important;
+    transform: translateY(-2px);
+}
+
+.kw-register-legal {
+
+    padding: 20px;
+    line-height: 1.9;
+}
+
+.kw-legal-content {
+
+    max-height: 55vh;
+    overflow-y: auto;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.kw-register-legal .kw-clear-back {
+
+    width: 100%;
+}
+
+.kw-terms a {
+
+    color: #2563eb !important;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
