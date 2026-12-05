@@ -6153,6 +6153,9 @@ def kw_admin_identity_image(uid, kind):
 
 def kw_disable_demo_accounts():
 
+    if KW_DEMO_MODE:
+        return
+
     with connect_db() as conn:
 
         conn.execute("""
@@ -6346,7 +6349,7 @@ def kw_seed_marketplace():
                 "freelancer" if i < 30
                 else "client" if i < 45
                 else "both"
-            )
+               )
 
             cursor = conn.execute("""
                 INSERT INTO users (
@@ -6413,7 +6416,7 @@ def kw_seed_marketplace():
                 )
             """, (uid, amount))
 
-        for i in range(200):
+        for i in range(130):
 
             owner = clients[i % len(clients)]
 
@@ -6449,8 +6452,8 @@ def kw_seed_marketplace():
             pid = cursor.lastrowid
 
             candidates = rng.sample(
-                [u for u in freelancers if u != owner],
-                4
+              [u for u in freelancers if u != owner],
+              3 if i < 90 else 2
             )
 
             offer_ids = []
@@ -6492,10 +6495,9 @@ def kw_seed_marketplace():
                     raise RuntimeError(failure)
 
                 status = (
-                    "in_progress" if i < 160
-                    else "delivered" if i < 180
-                    else "completed"
-                )
+                   "in_progress" if i < 110
+                   else "completed"
+                 )
 
                 conn.execute("""
                     UPDATE offers SET status = 'rejected'
@@ -6539,7 +6541,7 @@ def kw_seed_marketplace():
                             "تجربة عمل جيدة وتواصل واضح."
                         ))
 
-        for i in range(150):
+        for i in range(70):
 
             uid = freelancers[i % len(freelancers)]
 
@@ -6565,8 +6567,7 @@ def kw_seed_marketplace():
             VALUES ('marketplace_50_v1')
         """)
 
-    print("50 users, 200 projects, 800 offers, 150 services ready.")
-
+        print("50 users, 130 projects, 350 offers, 70 services ready.")
 
 
 def init_offer_attachments():
@@ -6612,5 +6613,4 @@ if __name__ == "__main__":
     kw_disable_demo_accounts()  
     kw_seed_marketplace()      
     init_offer_attachments()
-    app.run(host="127.0.0.1", port=5000, debug=False)
-    
+    app.run(host="127.0.0.1", port=5000, debug=True)    
